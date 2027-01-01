@@ -1,0 +1,16 @@
+/* Quorvane semantic tokens (OpenDesign package: design-system/quorvane). Values are RGB triplets so Tailwind can add alpha. */
+/* Dark is the default trading theme; light is available from Settings.
+   Violet is the one action colour, cyan marks data, emerald is long or profit, rose is short or loss. */
+:root {
+  --bg: 6 8 15; --surface: 12 16 27; --surface2: 19 25 40; --line: 32 40 61; --ink: 236 240 250; --muted: 139 150 178;
+  --primary: 129 112 255; --primary-ink: 255 255 255; --accent: 45 212 237; --good: 32 201 143; --bad: 246 70 105; --warn: 247 172 52; --rail: 9 12 21;
+  --pad: 1.25rem; --glow: 129 112 255; color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: 245 246 251; --surface: 255 255 255; --surface2: 239 241 248; --line: 224 228 240; --ink: 13 17 32; --muted: 90 100 128;
+  --primary: 91 72 245; --primary-ink: 255 255 255; --accent: 8 145 178; --good: 4 150 104; --bad: 222 30 72; --warn: 176 106 0; --rail: 12 15 27; color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] { --bg: 245 246 251; --surface: 255 255 255; --surface2: 239 241 248; --line: 224 228 240; --ink: 13 17 32; --muted: 90 100 128; --primary: 91 72 245; --accent: 8 145 178; --good: 4 150 104; --bad: 222 30 72; --warn: 176 106 0; color-scheme: light; }
+}
+:root[data-density="compact"] { --pad: 0.85rem; }

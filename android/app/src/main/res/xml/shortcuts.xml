@@ -1,0 +1,7 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="server" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/change_server">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.quorvane.app" android:targetClass="com.quorvane.app.StartActivity">
+            <extra android:name="edit" android:value="true" />
+        </intent>
+    </shortcut>
+</shortcuts>

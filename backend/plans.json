@@ -1,0 +1,88 @@
+{
+  "_readme": "The one place to edit plans. Names, prices and limits here drive the pricing page, Settings > Plan and what the engine allows. Prices are in the currency below, per interval. JazzCash and Easypaisa charge the rupee amount at PKR_PER_USD from .env, shown to the user before paying. A price of null shows 'Price coming soon'. signalsPerDay null means no daily limit. The default plan is the one a free trial uses (trialDays, 0 for no trial). An account with no paid plan, trial or fallbackPlan has no plan: it can sign in, see its data and pay, but gets no new signals. Keep each id the same once people subscribe.",
+  "currency": "USD",
+  "billing": {
+    "provider": "",
+    "graceDays": 7,
+    "trialDays": 7,
+    "reminderDays": 3,
+    "fallbackPlan": null,
+    "legacyPaidPlan": "pro"
+  },
+  "plans": [
+    {
+      "id": "basic",
+      "name": "Basic",
+      "default": true,
+      "price": 5,
+      "interval": "month",
+      "tagline": "Learn how the engine trades, with simulated money and 5 signals a day.",
+      "features": {
+        "modes": [
+          "paper"
+        ],
+        "autoTrade": true,
+        "maxPairs": 20,
+        "signalsPerDay": 5,
+        "emailAlerts": false
+      },
+      "highlights": [
+        "Signals, Pulse, Backtest and Journal"
+      ],
+      "checkout": {
+        "url": "",
+        "providerPlanId": ""
+      }
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "price": 17,
+      "interval": "month",
+      "tagline": "More signals, the Binance testnet and email alerts.",
+      "features": {
+        "modes": [
+          "paper",
+          "demo"
+        ],
+        "autoTrade": true,
+        "maxPairs": 100,
+        "signalsPerDay": 25,
+        "emailAlerts": true
+      },
+      "highlights": [
+        "Everything in Basic"
+      ],
+      "checkout": {
+        "url": "",
+        "providerPlanId": ""
+      }
+    },
+    {
+      "id": "elite",
+      "name": "Elite",
+      "price": 25,
+      "interval": "month",
+      "tagline": "No daily signal limit, and live trading when the server allows it.",
+      "features": {
+        "modes": [
+          "paper",
+          "demo",
+          "live"
+        ],
+        "autoTrade": true,
+        "maxPairs": 200,
+        "signalsPerDay": null,
+        "emailAlerts": true
+      },
+      "highlights": [
+        "Everything in Pro",
+        "Live mode still needs LIVE_ENABLED=true on the server and your typed confirmation"
+      ],
+      "checkout": {
+        "url": "",
+        "providerPlanId": ""
+      }
+    }
+  ]
+}

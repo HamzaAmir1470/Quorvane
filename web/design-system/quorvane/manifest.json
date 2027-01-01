@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "od-design-system-project/v1",
+  "id": "quorvane",
+  "name": "Quorvane",
+  "category": "fintech",
+  "description": "Dark-first trading terminal system for a rule-based crypto futures SaaS: one violet action colour, cyan for data, emerald and rose for profit and loss, risk always visible.",
+  "source": { "type": "project", "repository": "quorvane/web", "license": "proprietary" },
+  "files": { "design": "DESIGN.md", "tokens": "tokens.css" }
+}

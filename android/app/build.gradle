@@ -1,0 +1,37 @@
+plugins { id "com.android.application" }
+
+def siteUrl = (findProperty("SITE_URL") ?: System.getenv("SITE_URL") ?: "").toString().trim().replaceAll('/+$', '')
+
+android {
+    namespace "com.quorvane.app"
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.quorvane.app"
+        minSdk 21
+        targetSdk 34
+        versionCode((System.getenv("VERSION_CODE") ?: "3").toInteger())
+        versionName "1.2.0"
+        buildConfigField "String", "SITE_URL", "\"${siteUrl}\""
+    }
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        // Your own release key, from environment variables (see android/README.md). Never commit the keystore.
+        release {
+            if (System.getenv("ANDROID_KEYSTORE")) {
+                storeFile file(System.getenv("ANDROID_KEYSTORE"))
+                storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("ANDROID_KEY_ALIAS") ?: "quorvane"
+                keyPassword System.getenv("ANDROID_KEY_PASSWORD") ?: System.getenv("ANDROID_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig System.getenv("ANDROID_KEYSTORE") ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}
+
+// No libraries: the app opens the site in Chrome with the open Custom Tabs protocol (see TwaLauncher.java).
