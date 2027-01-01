@@ -10,10 +10,14 @@ const mail = [];
 setTransport(async () => ({ sendMail: async m => { mail.push(m); } }));   // fake SMTP: nothing leaves the machine
 
 test('logs are JSON lines with secrets redacted and no email addresses', () => {
+  const previousLogLevel = process.env.LOG_LEVEL;
+  process.env.LOG_LEVEL = 'info';
   const lines = []; captureLogs(e => lines.push(e));
   log.info('saved', { api_key: 'abc', nested: { password: 'p', SMTP_PASS: 'x', authorization: 'Bearer t' }, user: userRef('Me@X.com'), n: 3 });
   log.debug('hidden by default');
   captureLogs(null);
+  if (previousLogLevel === undefined) delete process.env.LOG_LEVEL;
+  else process.env.LOG_LEVEL = previousLogLevel;
   assert.equal(lines.length, 1);
   assert.equal(lines[0].api_key, '[redacted]');
   assert.deepEqual(lines[0].nested, { password: '[redacted]', SMTP_PASS: '[redacted]', authorization: '[redacted]' });
