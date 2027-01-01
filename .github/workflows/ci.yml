@@ -39,8 +39,6 @@ jobs:
           cache-dependency-path: backend/package-lock.json
       - run: npm ci
       - run: npm test
-        env:
-          LOG_LEVEL: silent
 
   web:
     name: Web type check, tests and build
